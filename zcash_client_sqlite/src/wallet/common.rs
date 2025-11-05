@@ -316,8 +316,6 @@ where
            FROM {table_prefix}_received_note_spends rns
            JOIN transactions stx ON stx.id_tx = rns.transaction_id
            WHERE stx.mined_height < :target_height -- the spending tx is mined
-           OR stx.expiry_height IS NULL -- the spending tx will not expire
-           OR stx.expiry_height >= :target_height -- the spending tx is unexpired
          )
          GROUP BY rn.id"
     ))?;
